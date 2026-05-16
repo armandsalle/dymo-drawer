@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coloriage DYMO</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --pink: #ff7ac8;
+        --pink2: #ffd6ec;
+        --mint: #c8fff0;
+        --cream: #fffaf2;
+        --ink: #332235;
+        --card: rgba(255, 255, 255, 0.86);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 10% 10%, #ffe1f2 0 18%, transparent 19%),
+          radial-gradient(circle at 90% 0%, #d9fff5 0 16%, transparent 17%),
+          linear-gradient(135deg, #fff7fb, #fffaf0 55%, #effffb);
+        min-height: 100vh;
+      }
+      body::before {
+        content: "✦  ♡  ✿  ☆  ♡  ✦";
+        position: fixed;
+        inset: 14px 0 auto 0;
+        text-align: center;
+        color: #ff9bd3;
+        opacity: 0.55;
+        letter-spacing: 22px;
+        pointer-events: none;
+      }
+      .app {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 44px 18px 28px;
+      }
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: end;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(34px, 6vw, 64px);
+        line-height: 0.95;
+        margin: 0;
+        text-shadow:
+          0 4px 0 #fff,
+          0 8px 24px #ffd0ea;
+      }
+      .subtitle {
+        margin: 10px 0 0;
+        font-size: 18px;
+        color: #76566f;
+      }
+      .pill {
+        background: #fff;
+        border: 2px solid #ffd1ea;
+        border-radius: 999px;
+        padding: 10px 14px;
+        box-shadow: 0 8px 22px #ffd4eb80;
+        white-space: nowrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 390px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .card {
+        background: var(--card);
+        border: 2px solid #fff;
+        border-radius: 28px;
+        padding: 18px;
+        box-shadow:
+          0 20px 50px #f3bdd880,
+          inset 0 0 0 1px #ffd8ed;
+        backdrop-filter: blur(10px);
+      }
+      label {
+        display: block;
+        margin: 14px 0 7px;
+        font-weight: 800;
+        color: #5b3c55;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        width: 100%;
+        border-radius: 18px;
+        padding: 13px 14px;
+      }
+      input,
+      select {
+        border: 2px solid #ffd3ea;
+        background: #fff;
+        color: var(--ink);
+        outline: none;
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--pink);
+        box-shadow: 0 0 0 4px #ffb8df66;
+      }
+      button {
+        border: 0;
+        cursor: pointer;
+        font-weight: 900;
+        color: #4b2944;
+        background: linear-gradient(180deg, #fff, #ffe1f2);
+        box-shadow:
+          0 7px 0 #ef9bca,
+          0 14px 24px #f7b7d680;
+        transition:
+          0.12s transform,
+          0.12s box-shadow;
+      }
+      button:hover {
+        transform: translateY(-1px);
+      }
+      button:active {
+        transform: translateY(5px);
+        box-shadow:
+          0 2px 0 #ef9bca,
+          0 8px 18px #f7b7d680;
+      }
+      .primary {
+        background: linear-gradient(180deg, #ffb9e0, #ff78c6);
+        color: white;
+        box-shadow:
+          0 7px 0 #d94e9e,
+          0 14px 24px #f7b7d680;
+      }
+      .mint {
+        background: linear-gradient(180deg, #e8fff9, #a9ffe9);
+        box-shadow:
+          0 7px 0 #70dcc1,
+          0 14px 24px #b8f8e880;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .preview {
+        min-height: 360px;
+        display: grid;
+        place-items: center;
+        background: white;
+        border: 3px dashed #ffc3e3;
+        border-radius: 28px;
+        padding: 18px;
+        overflow: hidden;
+      }
+      .preview img {
+        width: 100%;
+        height: auto;
+        max-height: 520px;
+        object-fit: contain;
+      }
+      .empty {
+        color: #a27b99;
+        text-align: center;
+        font-weight: 800;
+      }
+      .dymo-preview {
+        margin-top: 14px;
+        background: #fff;
+        border: 2px solid #d8d8d8;
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      .dymo-preview img {
+        display: block;
+        width: 100%;
+      }
+      .history {
+        margin-top: 18px;
+      }
+      .history-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .history-head h2 {
+        margin: 0;
+      }
+      .tiny {
+        width: auto;
+        padding: 9px 12px;
+        font-size: 13px;
+        box-shadow:
+          0 4px 0 #ef9bca,
+          0 10px 18px #f7b7d680;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .thumb {
+        background: #fff;
+        border: 2px solid #ffd2ea;
+        border-radius: 18px;
+        padding: 9px;
+        cursor: pointer;
+        box-shadow: 0 10px 22px #ffd6eb66;
+      }
+      .thumb.active {
+        border-color: #ff65bd;
+        box-shadow: 0 0 0 4px #ffc7e6;
+      }
+      .thumb-art {
+        aspect-ratio: 57 / 32;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .thumb-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .thumb-meta {
+        font-size: 12px;
+        color: #7d5d77;
+        margin-top: 7px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      pre {
+        margin: 14px 0 0;
+        background: #fff7fc;
+        border: 1px solid #ffd1ea;
+        padding: 12px;
+        white-space: pre-wrap;
+        border-radius: 18px;
+        color: #6b4a63;
+      }
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          display: block;
+        }
+        .pill {
+          display: inline-block;
+          margin-top: 12px;
+        }
+      }
+      @media (max-width: 560px) {
+        .row,
+        .actions {
+          grid-template-columns: 1fr;
+        }
+        .app {
+          padding-top: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <h1>Coloriage<br />DYMO ♡</h1>
+          <p class="subtitle">Génère une fois, réimprime quand tu veux.</p>
+        </div>
+        <div class="pill">Étiquette 5,7 x 3,2 cm</div>
+      </section>
+
+      <section class="grid">
+        <aside class="card">
+          <button id="check" class="mint">Vérifier DYMO + imprimantes</button>
+
+          <label for="printer">Imprimante</label>
+          <select id="printer"></select>
+
+          <div class="row">
+            <div>
+              <label for="theme">Thème</label>
+              <select id="theme">
+                <option value="kawaii">Kawaii</option>
+                <option value="space">Espace</option>
+                <option value="dinosaurs">Dinosaures</option>
+                <option value="flowers">Fleurs</option>
+                <option value="mandala">Mandala</option>
+                <option value="vehicles">Véhicules</option>
+                <option value="pirates">Pirates</option>
+                <option value="christmas">Noël</option>
+                <option value="halloween">Halloween</option>
+              </select>
+            </div>
+            <div>
+              <label for="complexity">Complexité</label>
+              <select id="complexity">
+                <option value="very simple">Très simple</option>
+                <option value="simple" selected>Simple</option>
+                <option value="medium">Moyenne</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="aiPrompt">Nouveau dessin</label>
+          <input id="aiPrompt" value="un petit dragon qui sourit" />
+
+          <button id="generateImage" class="primary">
+            ✨ Générer une nouvelle image
+          </button>
+
+          <div class="actions">
+            <button id="previewColoring">👀 Prévisualiser</button>
+            <button id="printColoring">🖨️ Imprimer</button>
+          </div>
+
+          <div id="previewFrame" class="dymo-preview" hidden>
+            <img id="previewImage" alt="Preview DYMO" />
+          </div>
+
+          <pre id="status">Chargement SDK...</pre>
+        </aside>
+
+        <section>
+          <div id="svgPreview" class="preview">
+            <div class="empty">
+              Choisis un dessin dans l’historique<br />ou génère-en un nouveau ✿
+            </div>
+          </div>
+
+          <div class="history card">
+            <div class="history-head">
+              <h2>Historique</h2>
+              <button id="clearHistory" class="tiny">Vider</button>
+            </div>
+            <div id="historyGallery" class="gallery"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/dymo.connect.framework.js"></script>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

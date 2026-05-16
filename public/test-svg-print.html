@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Test impression SVG DYMO</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; }
+    button, select { font: inherit; width: 100%; box-sizing: border-box; padding: 8px; margin: 8px 0; }
+    pre { background: #f6f6f6; padding: 12px; white-space: pre-wrap; }
+    .preview { border: 1px solid #ddd; padding: 12px; background: white; margin: 12px 0; }
+    .preview svg { width: 100%; height: auto; }
+    img { max-width: 100%; border: 1px solid #ddd; margin-top: 12px; }
+    .dymo-preview-landscape { width: 360px; border: 1px solid #ddd; margin-top: 12px; }
+    .dymo-preview-landscape img { display: block; width: 100%; margin: 0; border: 0; }
+  </style>
+</head>
+<body>
+  <h1>Test impression SVG DYMO</h1>
+  <p>Imprime un SVG fixe converti en PNG, sans IA.</p>
+
+  <button id="check">Vérifier service + imprimantes</button>
+  <select id="printer"></select>
+
+  <div id="svgPreview" class="preview"></div>
+
+  <button id="preview">Prévisualiser rendu DYMO</button>
+  <button id="print">Imprimer SVG test</button>
+
+  <div id="previewFrame" class="dymo-preview-landscape" hidden>
+    <img id="previewImage" alt="Preview DYMO" />
+  </div>
+  <pre id="status">Chargement SDK...</pre>
+
+  <script src="./dymo.connect.framework.js"></script>
+  <script src="./test-svg-print.js"></script>
+</body>
+</html>

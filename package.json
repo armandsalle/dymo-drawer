@@ -1,0 +1,25 @@
+{
+  "name": "test-dymo",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.1.2",
+  "scripts": {
+    "start": "NODE_ENV=production node --env-file=.env --experimental-strip-types server.ts",
+    "dev": "node --env-file=.env --experimental-strip-types server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:svg-print": "node --env-file=.env --experimental-strip-types server.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.2",
+    "hono": "^4.12.18",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.8.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.13"
+  }
+}
